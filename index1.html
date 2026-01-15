@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YANTRA - Made in India Humanoid Robots</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --deep-blue: #0a1628;
+            --gold: #D4AF37;
+            --off-white: #F5F5F5;
+            --accent: #FF6B35;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--deep-blue);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 153, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 22, 40, 0.8);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--saffron);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 153, 51, 0.15);
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            color: var(--saffron);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--saffron), var(--accent));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 153, 51, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--off-white);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--saffron);
+            color: var(--saffron);
+        }
+
+        /* Robot Illustration */
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 600px;
+        }
+
+        .robot-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+        }
+
+        .robot-glow {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(255, 153, 51, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .robot-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(255, 153, 51, 0.3));
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--saffron), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat p {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(255, 153, 51, 0.03));
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 153, 51, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--saffron), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            opacity: 0.7;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Models Section */
+        .models {
+            padding: 8rem 5%;
+        }
+
+        .models-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .model-card:hover {
+            transform: scale(1.03);
+            border-color: var(--saffron);
+        }
+
+        .model-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(212, 175, 55, 0.1));
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            opacity: 0.8;
+        }
+
+        .model-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .model-card .price {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--saffron);
+            margin: 1rem 0;
+        }
+
+        .model-card .price span {
+            font-size: 1rem;
+            opacity: 0.6;
+            color: var(--off-white);
+        }
+
+        .model-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .model-features li {
+            padding: 0.5rem 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .model-features li::before {
+            content: '✓';
+            color: var(--saffron);
+            font-weight: bold;
+        }
+
+        /* Indian Heritage Section */
+        .heritage {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, rgba(255, 153, 51, 0.05), transparent);
+            position: relative;
+        }
+
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .heritage-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .heritage-text p {
+            opacity: 0.8;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .heritage-visual {
+            position: relative;
+        }
+
+        .mandala {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, transparent 30%, rgba(255, 153, 51, 0.1) 31%, transparent 32%),
+                radial-gradient(circle, transparent 50%, rgba(212, 175, 55, 0.1) 51%, transparent 52%),
+                radial-gradient(circle, transparent 70%, rgba(255, 107, 53, 0.1) 71%, transparent 72%);
+            animation: rotate 60s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mandala-center {
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(255, 153, 51, 0.2), transparent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            animation: rotate 60s linear infinite reverse;
+        }
+
+        /* Languages Section */
+        .languages {
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .languages h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .language-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .lang-tag {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-tag:hover {
+            background: rgba(255, 153, 51, 0.2);
+            border-color: var(--saffron);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 5%;
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.15), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            border-radius: 30px;
+            padding: 4rem;
+        }
+
+        .cta-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            opacity: 0.6;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: var(--saffron);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.5;
+            font-size: 0.85rem;
+        }
+
+        .tricolor {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 1rem;
+        }
+
+        .tricolor span {
+            width: 40px;
+            height: 4px;
+        }
+
+        .tricolor .saffron { background: #FF9933; border-radius: 2px 0 0 2px; }
+        .tricolor .white { background: #FFFFFF; }
+        .tricolor .green { background: #138808; border-radius: 0 2px 2px 0; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .heritage-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .models-showcase {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <nav>
+        <div class="logo">YANTRA</div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#models">Models</a></li>
+            <li><a href="#heritage">Heritage</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🇮🇳</span>
+                Proudly Made in India
+            </div>
+            <h1>The Future of <span>Humanoid Robotics</span> Crafted for Bharat</h1>
+            <p>Introducing YANTRA - India's first indigenous humanoid robots designed specifically for Indian homes, businesses, and industries. Combining ancient wisdom with cutting-edge AI technology.</p>
+            <div class="cta-buttons">
+                <a href="#models" class="btn btn-primary">Explore Models</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <h3>22+</h3>
+                    <p>Indian Languages</p>
+                </div>
+                <div class="stat">
+                    <h3>150+</h3>
+                    <p>Skill Programs</p>
+                </div>
+                <div class="stat">
+                    <h3>99.9%</h3>
+                    <p>Made in India</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="robot-container">
+                <div class="robot-glow"></div>
+                <svg class="robot-svg" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Robot Head -->
+                    <ellipse cx="100" cy="50" rx="45" ry="40" fill="url(#headGrad)" stroke="#FF9933" stroke-width="2"/>
+                    <circle cx="80" cy="45" r="8" fill="#00D4FF"/>
+                    <circle cx="120" cy="45" r="8" fill="#00D4FF"/>
+                    <path d="M85 65 Q100 75 115 65" stroke="#FF9933" stroke-width="2" fill="none"/>
+
+                    <!-- Antenna -->
+                    <line x1="100" y1="10" x2="100" y2="25" stroke="#D4AF37" stroke-width="3"/>
+                    <circle cx="100" cy="8" r="5" fill="#FF9933"/>
+
+                    <!-- Neck -->
+                    <rect x="90" y="88" width="20" height="20" fill="url(#bodyGrad)" stroke="#FF9933"/>
+
+                    <!-- Body -->
+                    <path d="M60 108 L140 108 L150 200 L50 200 Z" fill="url(#bodyGrad)" stroke="#FF9933" stroke-width="2"/>
+                    <circle cx="100" cy="140" r="15" fill="#0a1628" stroke="#FF9933" stroke-width="2"/>
+                    <circle cx="100" cy="140" r="8" fill="#FF9933"/>
+
+                    <!-- Arms -->
+                    <path d="M60 115 L30 150 L25 200" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <path d="M140 115 L170 150 L175 200" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <circle cx="25" cy="205" r="10" fill="url(#headGrad)" stroke="#FF9933"/>
+                    <circle cx="175" cy="205" r="10" fill="url(#headGrad)" stroke="#FF9933"/>
+
+                    <!-- Legs -->
+                    <rect x="65" y="200" width="25" height="70" rx="5" fill="url(#bodyGrad)" stroke="#FF9933"/>
+                    <rect x="110" y="200" width="25" height="70" rx="5" fill="url(#bodyGrad)" stroke="#FF9933"/>
+
+                    <!-- Feet -->
+                    <ellipse cx="77" cy="280" rx="18" ry="10" fill="url(#headGrad)" stroke="#FF9933"/>
+                    <ellipse cx="123" cy="280" rx="18" ry="10" fill="url(#headGrad)" stroke="#FF9933"/>
+
+                    <!-- Decorative Elements -->
+                    <path d="M70 130 L80 125 L80 135 Z" fill="#FF9933"/>
+                    <path d="M130 130 L120 125 L120 135 Z" fill="#FF9933"/>
+
+                    <defs>
+                        <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1a2d4a"/>
+                            <stop offset="100%" style="stop-color:#0a1628"/>
+                        </linearGradient>
+                        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1a2d4a"/>
+                            <stop offset="100%" style="stop-color:#0f1e32"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Designed for Indian Needs</h2>
+            <p>Every aspect of YANTRA robots is engineered keeping Indian families, culture, and requirements in mind.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🗣️</div>
+                <h3>Multi-Lingual Intelligence</h3>
+                <p>Fluent in 22 official Indian languages including Hindi, Tamil, Telugu, Bengali, Marathi, and more. Understands regional dialects and accents.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Indian Home Adapted</h3>
+                <p>Designed for Indian home layouts - can navigate through compact spaces, handle Indian cooking assistance, and understand joint family dynamics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🙏</div>
+                <h3>Cultural Awareness</h3>
+                <p>Understands Indian festivals, traditions, and customs. Can assist with puja preparations, remind you of auspicious dates, and respect cultural norms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👴</div>
+                <h3>Elder Care Specialist</h3>
+                <p>Specially programmed for elderly care - medication reminders, health monitoring, emergency alerts, and companionship for senior family members.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Education Assistant</h3>
+                <p>Helps children with homework in multiple languages, teaches Indian history and culture, and prepares students for competitive exams.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Power Efficient</h3>
+                <p>Engineered for Indian power conditions - handles voltage fluctuations, works during power cuts with backup, and consumes minimal electricity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="models" id="models">
+        <div class="section-header">
+            <h2>Choose Your YANTRA</h2>
+            <p>From compact home assistants to full-scale industrial robots, find the perfect YANTRA for your needs.</p>
+        </div>
+        <div class="models-showcase">
+            <div class="model-card">
+                <div class="model-image">🤖</div>
+                <h3>YANTRA Griha</h3>
+                <p>Home Edition</p>
+                <div class="price">₹2,49,999 <span>onwards</span></div>
+                <ul class="model-features">
+                    <li>4.5 ft compact design</li>
+                    <li>15+ Indian languages</li>
+                    <li>Home automation control</li>
+                    <li>8 hour battery life</li>
+                    <li>Basic health monitoring</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Pre-Order Now</a>
+            </div>
+            <div class="model-card">
+                <div class="model-image">🦾</div>
+                <h3>YANTRA Seva</h3>
+                <p>Professional Edition</p>
+                <div class="price">₹4,99,999 <span>onwards</span></div>
+                <ul class="model-features">
+                    <li>5.5 ft full-size design</li>
+                    <li>22 Indian languages</li>
+                    <li>Advanced AI capabilities</li>
+                    <li>16 hour battery life</li>
+                    <li>Medical-grade sensors</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Pre-Order Now</a>
+            </div>
+            <div class="model-card">
+                <div class="model-image">⚙️</div>
+                <h3>YANTRA Shakti</h3>
+                <p>Industrial Edition</p>
+                <div class="price">₹12,99,999 <span>onwards</span></div>
+                <ul class="model-features">
+                    <li>6 ft industrial grade</li>
+                    <li>Heavy duty construction</li>
+                    <li>Manufacturing protocols</li>
+                    <li>24/7 operation capable</li>
+                    <li>Enterprise integration</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="heritage" id="heritage">
+        <div class="heritage-content">
+            <div class="heritage-text">
+                <h2>Rooted in Indian Innovation</h2>
+                <p>The name YANTRA comes from the Sanskrit word meaning 'machine' or 'instrument'. Ancient India gave the world revolutionary concepts in mathematics, astronomy, and engineering. YANTRA continues this legacy of innovation.</p>
+                <p>Our robots are developed entirely by Indian engineers at our state-of-the-art facilities in Bengaluru, Chennai, and Pune. Every component is sourced from Indian manufacturers, supporting our mission of Atmanirbhar Bharat.</p>
+                <p>From the silicon to the software, YANTRA represents the pinnacle of Indian technological achievement - designed in India, made in India, for India and the world.</p>
+            </div>
+            <div class="heritage-visual">
+                <div class="mandala">
+                    <div class="mandala-center">🕉️</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="languages">
+        <h3>Speaks Your Language</h3>
+        <div class="language-tags">
+            <span class="lang-tag">हिंदी</span>
+            <span class="lang-tag">தமிழ்</span>
+            <span class="lang-tag">తెలుగు</span>
+            <span class="lang-tag">বাংলা</span>
+            <span class="lang-tag">मराठी</span>
+            <span class="lang-tag">ગુજરાતી</span>
+            <span class="lang-tag">ಕನ್ನಡ</span>
+            <span class="lang-tag">മലയാളം</span>
+            <span class="lang-tag">ਪੰਜਾਬੀ</span>
+            <span class="lang-tag">ଓଡ଼ିଆ</span>
+            <span class="lang-tag">অসমীয়া</span>
+            <span class="lang-tag">English</span>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="cta-box">
+            <h2>Be Part of India's Robotic Revolution</h2>
+            <p>Join thousands of Indians who have pre-ordered YANTRA. Early adopters receive exclusive benefits and priority delivery.</p>
+            <a href="#" class="btn btn-primary">Reserve Your YANTRA Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">YANTRA</div>
+                <p>India's pioneering humanoid robotics company, committed to bringing world-class robotic companions to every Indian home and workplace.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">YANTRA Griha</a></li>
+                    <li><a href="#">YANTRA Seva</a></li>
+                    <li><a href="#">YANTRA Shakti</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Research</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Service Centers</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="tricolor">
+                <span class="saffron"></span>
+                <span class="white"></span>
+                <span class="green"></span>
+            </div>
+            <p>© 2026 YANTRA Robotics Pvt. Ltd. | Made with ❤️ in India | जय हिंद</p>
+        </div>
+    </footer>
+</body>
+</html>
